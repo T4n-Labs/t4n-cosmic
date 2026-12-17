@@ -1,41 +1,44 @@
-# t4n-cosmic — Template COSMIC Desktop untuk Void Linux
+# t4n-cosmic — COSMIC Desktop Templates for Void Linux
 
-Template `xbps-src` di bawah naungan **T4n-Labs** untuk membangun **COSMIC Desktop Environment** (`epoch-1.12.0`) di Void Linux dan turunannya.
+`xbps-src` templates under **T4n-Labs** to build **COSMIC Desktop Environment** (`epoch-1.12.0`) on Void Linux and its derivatives.
 
-## Penjelasan Singkat
+**Read this in:** [Bahasa Indonesia](README.ID.md)
 
-Repositori ini berisi 32 template paket `xbps-src` untuk COSMIC Desktop beserta window manager `cosmic-comp`, aplikasi inti, `cosmic-greeter`, `xdg-desktop-portal-cosmic`, dan metapackage `cosmic-desktop-minimal` / `cosmic-desktop-full`.
+## Short Description
 
-## Struktur
+This repository holds 32 `xbps-src` package templates for COSMIC Desktop, including the `cosmic-comp` compositor, core apps, `cosmic-greeter`, `xdg-desktop-portal-cosmic`, and the `cosmic-desktop-minimal` / `cosmic-desktop-full` metapackages.
+
+## Structure
 
 ```text
 .
-├── docs/          # Dokumentasi (EN/ID, USER/DEV)
+├── docs/          # Documentation (EN/ID, USER/DEV)
 │   ├── INDEX.md
 │   ├── EN/
 │   └── ID/
-├── srcpkgs/       # 32 template paket xbps-src
+├── srcpkgs/       # 32 xbps-src package templates
 ├── LICENSE
-└── README.md
+├── README.md
+└── README.ID.md
 ```
 
-## Dokumentasi
+## Documentation
 
-Mulai dari [`docs/INDEX.md`](docs/INDEX.md).
+Start at [`docs/INDEX.md`](docs/INDEX.md).
 
-| Panduan | Bahasa Indonesia | English |
+| Guide | English | Bahasa Indonesia |
 | --- | --- | --- |
-| Pengguna (build & install) | [`docs/ID/USER.md`](docs/ID/USER.md) | [`docs/EN/USER.md`](docs/EN/USER.md) |
-| Pengembang (kontribusi & maintenance) | [`docs/ID/DEV.md`](docs/ID/DEV.md) | [`docs/EN/DEV.md`](docs/EN/DEV.md) |
+| User (build & install) | [`docs/EN/USER.md`](docs/EN/USER.md) | [`docs/ID/USER.md`](docs/ID/USER.md) |
+| Developer (contribution & maintenance) | [`docs/EN/DEV.md`](docs/EN/DEV.md) | [`docs/ID/DEV.md`](docs/ID/DEV.md) |
 
-## Lisensi & Atribusi
+## License & Attribution
 
-Proyek ini menggunakan **BSD 2-Clause License** (lihat [`LICENSE`](LICENSE)).
+This project uses the **BSD 2-Clause License** (see [`LICENSE`](LICENSE)).
 
-- **T4n-Labs / Gh0sT4n** — kurasi, penyesuaian template/patch/service, dan dokumentasi (`Copyright (c) 2026, T4n Labs`).
-- **oSoWoSo/oco** (`https://github.com/oSoWoSo/oco`) — sumber acuan template dan adaptasi `xbps-src` COSMIC DE.
-- **Void Linux** (`void-packages` / `xbps-src`) — dasar template dan konvensi `xbps-src`.
-- **COSMIC Desktop Environment** (`pop-os/cosmic-epoch`) — kode sumber upstream, dengan lisensi masing-masing proyek.
+- **T4n-Labs / Gh0sT4n** — curation, template/patch/service adjustments, and documentation (`Copyright (c) 2026, T4n Labs`).
+- **oSoWoSo/oco** (`https://github.com/oSoWoSo/oco`) — reference source for the templates and COSMIC DE `xbps-src` adaptation.
+- **Void Linux** (`void-packages` / `xbps-src`) — base templates and `xbps-src` conventions.
+- **COSMIC Desktop Environment** (`pop-os/cosmic-epoch`) — upstream source code, under each project's own license.
 
 ---
 

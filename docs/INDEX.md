@@ -23,6 +23,11 @@ This folder contains documentation for using the `srcpkgs` templates in this rep
 | `ID/USER.md` | Bahasa Indonesia | User |
 | `ID/DEV.md` | Bahasa Indonesia | Developer |
 
+## README
+
+- [English](../README.md)
+- [Bahasa Indonesia](../README.ID.md)
+
 ## Source
 
 Templates are adapted from `https://github.com/oSoWoSo/oco`. See `README.md` for attribution.
