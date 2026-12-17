@@ -1,42 +1,18 @@
 # Template file for 'cosmic-applets'
 pkgname=cosmic-applets
-version=1.0.14
+version=1.12.0
 revision=1
 build_style=cargo
-_epoch_tag="epoch-${version}"
-distfiles="https://github.com/pop-os/cosmic-applets/archive/refs/tags/${_epoch_tag}.tar.gz"
-checksum=0b2813fdb18b0f84188cf40b8be1aae59d181da40fdfabcdc90558336d09482a
-
-short_desc="COSMIC panel applets (battery, network, audio, etc.)"
-maintainer="Gh0sT4n <darskevoid@gmail.com>"
-license="GPL-3.0-or-later"
+hostmakedepends="pkg-config just"
+makedepends="libxkbcommon-devel eudev-libudev-devel dbus-devel pulseaudio-devel libinput-devel"
+short_desc="Applets for COSMIC Panel"
+maintainer="gh0st4n <darskevoid@gmail.com>"
+license="GPL-3.0-only"
 homepage="https://github.com/pop-os/cosmic-applets"
+distfiles="https://github.com/pop-os/cosmic-applets/archive/refs/tags/epoch-${version}.tar.gz"
+checksum=4aeceb0da95c1a08fc4e84d5433e4d7899d07082e95faa7f2e8b32f46b025012
 
-# clang: libspa-sys pakai bindgen untuk FFI bindings PipeWire → butuh libclang
-
-# clang: libspa-sys use bindgen for FFI bindings PipeWire → needs libclang
-hostmakedepends="pkg-config cargo rust clang"
-makedepends="
- wayland-devel
- libxkbcommon-devel
- libinput-devel
- dbus-devel
- pipewire-devel
- pulseaudio-devel
- NetworkManager-devel
- eudev-libudev-devel
-"
-depends="dbus pipewire NetworkManager libinput"
-
-# Workspace ini menghasilkan dua binary saja:
-#   cosmic-applets      : binary utama, semua applet di-link ke dalamnya
-#   cosmic-panel-button : library helper untuk panel
-
-# This workspace generates only two binaries:
-# cosmic-applets : the main binary, all applets are linked into it
-# cosmic-panel-button : a helper library for the panel
 do_install() {
-    vbin "target/${RUST_TARGET}/release/${pkgname}"
-	vbin "target/${RUST_TARGET}/release/${pkgname}-button"
-	vlicense LICENSE
+	just targetdir="target/${RUST_TARGET}" rootdir="${DESTDIR}" \
+		prefix=/usr cosmic-applets-bin=cosmic-applets install
 }

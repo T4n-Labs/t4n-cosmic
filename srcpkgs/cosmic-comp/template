@@ -1,36 +1,19 @@
 # Template file for 'cosmic-comp'
 pkgname=cosmic-comp
-version=1.0.14
+version=1.12.0
 revision=1
 build_style=cargo
-_epoch_tag="epoch-${version}"
-distfiles="https://github.com/pop-os/cosmic-comp/archive/refs/tags/${_epoch_tag}.tar.gz"
-checksum=0f4c62ad03008b7217a2b45383fa769fafe572a67a178c068e49f937d6c18048
-
-short_desc="COSMIC Wayland compositor"
-maintainer="Gh0sT4n <darskevoid@gmail.com>"
-license="GPL-3.0-or-later"
+configure_args="--no-default-features --features logind"
+hostmakedepends="just pkg-config rust-std"
+makedepends="eudev-libudev-devel libseat-devel libxkbcommon-devel libinput-devel
+ pixman-devel libgbm-devel libdisplay-info-devel"
+short_desc="Compositor for the COSMIC desktop environment"
+maintainer="gh0st4n <darskevoid@gmail.com>"
+license="GPL-3.0-only"
 homepage="https://github.com/pop-os/cosmic-comp"
+distfiles="https://github.com/pop-os/cosmic-comp/archive/refs/tags/epoch-${version}.tar.gz"
+checksum=09a9521fdb3622e68063031ae9738a93db5193f52b238fdf7274090682b5d695
 
-hostmakedepends="pkg-config cargo rust"
-makedepends="
- libseat-devel
- libinput-devel
- libxkbcommon-devel
- wayland-devel
- wayland-protocols
- pixman-devel
- libdrm-devel
- mesa-dri
- eudev-libudev-devel
- libgbm-devel
- libglvnd-devel
- elogind-devel
- dbus-devel
- libdisplay-info-devel
-"
-depends="mesa-dri elogind dbus"
-
-post_install() {
-	vlicense LICENSE
+do_install() {
+	just cargo-target-dir="target/${RUST_TARGET}" rootdir="${DESTDIR}" prefix=/usr install
 }

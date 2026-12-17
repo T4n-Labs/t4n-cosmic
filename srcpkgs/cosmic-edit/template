@@ -1,29 +1,27 @@
 # Template file for 'cosmic-edit'
 pkgname=cosmic-edit
-version=1.0.14
+version=1.12.0
 revision=1
 build_style=cargo
-_epoch_tag="epoch-${version}"
-distfiles="https://github.com/pop-os/cosmic-edit/archive/refs/tags/${_epoch_tag}.tar.gz"
-checksum=77be0d51f53ae077004e58b1d08b1feb2a9cf777d693500c55f88c81a5fb8d22
-
-short_desc="COSMIC text editor"
-maintainer="Gh0sT4n <darskevoid@gmail.com>"
-license="GPL-3.0"
+hostmakedepends="pkg-config just"
+makedepends="libxkbcommon-devel oniguruma-devel libzstd-devel glib-devel"
+short_desc="Text editor for the COSMIC desktop"
+maintainer="gh0st4n <darskevoid@gmail.com>"
+license="GPL-3.0-only"
 homepage="https://github.com/pop-os/cosmic-edit"
+distfiles="https://github.com/pop-os/cosmic-edit/archive/refs/tags/epoch-${version}.tar.gz"
+checksum=73a2dc3b63440a1ff326632b970236dadab59eefa79522a5d332d659e1d4900d
 
-hostmakedepends="pkg-config cargo rust"
-makedepends="
- wayland-devel
- libxkbcommon-devel
- freetype-devel
- fontconfig-devel
- oniguruma-devel
- libzstd-devel
- glib-devel
-"
+pre_build() {
+	case "$CFLAGS" in
+		*armv8-a*)
+			export CFLAGS_aarch64_unknown_linux_gnu="$CFLAGS"
+			export CFLAGS="-O2"
+			export CC_aarch64_unknown_linux_gnu="$CC"
+			;;
+	esac
+}
 
 do_install() {
-	vbin target/${RUST_TARGET}/release/${pkgname}
-	vlicense LICENSE
+	just cargo-target-dir="target/${RUST_TARGET}" rootdir="${DESTDIR}" prefix=/usr install
 }

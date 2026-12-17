@@ -1,26 +1,17 @@
 # Template file for 'cosmic-term'
 pkgname=cosmic-term
-version=1.0.14
+version=1.12.0
 revision=1
 build_style=cargo
-_epoch_tag="epoch-${version}"
-distfiles="https://github.com/pop-os/cosmic-term/archive/refs/tags/${_epoch_tag}.tar.gz"
-checksum=a87be2cd6af73be8ebcae4fe3f8b2777b89cbc3f5593df0623db749961f3e843
-
+hostmakedepends="pkg-config just"
+makedepends="libxkbcommon-devel libzstd-devel"
 short_desc="COSMIC terminal emulator"
-maintainer="Gh0sT4n <darskevoid@gmail.com>"
-license="GPL-3.0"
+maintainer="gh0st4n <darskevoid@gmail.com>"
+license="GPL-3.0-only"
 homepage="https://github.com/pop-os/cosmic-term"
+distfiles="https://github.com/pop-os/cosmic-term/archive/refs/tags/epoch-${version}.tar.gz"
+checksum=7c06ccf7231056c3445d16fa6d3b5c4f9de59c1a06225dc2989b1065527ccae4
 
-hostmakedepends="pkg-config cargo rust"
-makedepends="
- wayland-devel
- libxkbcommon-devel
- freetype-devel
- fontconfig-devel
- libzstd-devel
-"
-
-post_install() {
-	vlicense LICENSE
+do_install() {
+	just cargo-target-dir="target/${RUST_TARGET}" rootdir="${DESTDIR}" prefix=/usr install
 }

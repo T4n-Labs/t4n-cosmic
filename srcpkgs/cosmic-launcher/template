@@ -1,26 +1,18 @@
 # Template file for 'cosmic-launcher'
 pkgname=cosmic-launcher
-version=1.0.14
+version=1.12.0
 revision=1
 build_style=cargo
-_epoch_tag="epoch-${version}"
-distfiles="https://github.com/pop-os/cosmic-launcher/archive/refs/tags/${_epoch_tag}.tar.gz"
-checksum=50996f7cdfd1dce5e321451c7564d21e3aecf1b18fb581792c81e9c048459acb
-
-short_desc="COSMIC application launcher"
-maintainer="Gh0sT4n <darskevoid@gmail.com>"
-license="GPL-3.0"
+hostmakedepends="pkg-config just"
+makedepends="libxkbcommon-devel"
+depends="pop-launcher"
+short_desc="Layer Shell frontend for pop-launcher"
+maintainer="gh0st4n <darskevoid@gmail.com>"
+license="GPL-3.0-only"
 homepage="https://github.com/pop-os/cosmic-launcher"
+distfiles="https://github.com/pop-os/cosmic-launcher/archive/refs/tags/epoch-${version}.tar.gz"
+checksum=11f437c5c30181efa6289e9acbfad344fbd844d3803a6ec8bc13a42f7e32e74f
 
-hostmakedepends="pkg-config cargo rust"
-makedepends="
- wayland-devel
- libxkbcommon-devel
- dbus-devel
-"
-
-depends="dbus"
-
-post_install() {
-	vlicense LICENSE.md
+do_install() {
+	just cargo-target-dir="target/${RUST_TARGET}" rootdir="${DESTDIR}" prefix=/usr install
 }

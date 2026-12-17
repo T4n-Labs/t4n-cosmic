@@ -1,31 +1,18 @@
 # Template file for 'cosmic-session'
 pkgname=cosmic-session
-version=1.0.14
+version=1.12.0
 revision=1
 build_style=cargo
-_epoch_tag="epoch-${version}"
-distfiles="https://github.com/pop-os/cosmic-session/archive/refs/tags/${_epoch_tag}.tar.gz"
-checksum=83e827331d7412a55500ea4bbb0b3e9642675fbbdfc4d0687e06e1cf6ce44666
-
-short_desc="COSMIC session manager"
-maintainer="Gh0sT4n <darskevoid@gmail.com>"
-license="GPL-3.0"
+configure_args="--features autostart"
+hostmakedepends="just"
+depends="cosmic-icons default-cursors bash desktop-file-utils polkit elogind"
+short_desc="Session manager for the COSMIC desktop environment"
+maintainer="gh0st4n <darskevoid@gmail.com>"
+license="GPL-3.0-only"
 homepage="https://github.com/pop-os/cosmic-session"
-
-hostmakedepends="pkg-config cargo rust"
-makedepends="dbus-devel elogind-devel"
-
-depends="
- cosmic-comp>=${version}
- cosmic-panel>=${version}
- cosmic-bg>=${version}
- cosmic-launcher>=${version}
- dbus
- elogind
- xdg-user-dirs
-"
+distfiles="https://github.com/pop-os/cosmic-session/archive/refs/tags/epoch-${version}.tar.gz"
+checksum=b193591595716052a77c8b3620c31bc447725394ce4a78ebcd43ca630a51006e
 
 do_install() {
-    vbin target/${RUST_TARGET}/release/${pkgname}
-    vlicense LICENSE.md
+	just cargo-target-dir="target/${RUST_TARGET}" rootdir="${DESTDIR}" prefix=/usr install
 }

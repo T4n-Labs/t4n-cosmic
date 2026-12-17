@@ -1,23 +1,17 @@
 # Template file for 'cosmic-bg'
 pkgname=cosmic-bg
-version=1.0.14
+version=1.12.0
 revision=1
 build_style=cargo
-_epoch_tag="epoch-${version}"
-distfiles="https://github.com/pop-os/cosmic-bg/archive/refs/tags/${_epoch_tag}.tar.gz"
-checksum=cdd9a44ce761c1ef390d7e311d499b0b94cae68e21cfbc51a2e7d550945b6f1c
-
-short_desc="COSMIC desktop background/wallpaper daemon"
-maintainer="Gh0sT4n <darskevoid@gmail.com>"
+hostmakedepends="pkg-config just"
+makedepends="libxkbcommon-devel libdav1d-devel"
+short_desc="COSMIC session service which applies backgrounds to displays"
+maintainer="gh0st4n <darskevoid@gmail.com>"
 license="MPL-2.0"
 homepage="https://github.com/pop-os/cosmic-bg"
+distfiles="https://github.com/pop-os/cosmic-bg/archive/refs/tags/epoch-${version}.tar.gz"
+checksum=bd4e423c95671e2c8aaa26ad41d74146272dc6e5d73b6b520e1d98c6e1ff36f6
 
-hostmakedepends="pkg-config cargo rust"
-makedepends="
- wayland-devel
- libxkbcommon-devel
-"
-
-post_install() {
-    vlicense LICENSE.md
+do_install() {
+	just cargo-target-dir="target/${RUST_TARGET}" rootdir="${DESTDIR}" prefix=/usr install
 }

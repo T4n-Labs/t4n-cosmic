@@ -1,28 +1,19 @@
 # Template file for 'cosmic-panel'
 pkgname=cosmic-panel
-version=1.0.14
+version=1.12.0
 revision=1
 build_style=cargo
-_epoch_tag="epoch-${version}"
-distfiles="https://github.com/pop-os/cosmic-panel/archive/refs/tags/${_epoch_tag}.tar.gz"
-checksum=eaf33f8b28fad96ad71c5433db0dd7bf9f343a335d43169a1f5db78c816dbfc4
-
-short_desc="COSMIC desktop panel and dock"
-maintainer="Gh0sT4n <darskevoid@gmail.com>"
-license="GPL-3.0"
+make_install_args="--path cosmic-panel-bin"
+hostmakedepends="pkg-config"
+makedepends="libxkbcommon-devel"
+short_desc="COSMIC applet for creating panels and docks"
+maintainer="gh0st4n <darskevoid@gmail.com>"
+license="GPL-3.0-only"
 homepage="https://github.com/pop-os/cosmic-panel"
+distfiles="https://github.com/pop-os/cosmic-panel/archive/refs/tags/epoch-${version}.tar.gz"
+checksum=31af1d7001e7b412cb5df70305da499547ebcd7f0d2d52906f9d9b790a72afc7
 
-hostmakedepends="pkg-config cargo rust"
-makedepends="
- wayland-devel
- libxkbcommon-devel
- dbus-devel
- libseat-devel
-"
-
-depends="dbus cosmic-applets>=${version}"
-
-do_install() {
-    vbin target/${RUST_TARGET}/release/${pkgname}
-    vlicense LICENSE.md
+post_install() {
+	vmkdir usr/share/cosmic
+	vcopy "data/default_schema/*" usr/share/cosmic
 }
