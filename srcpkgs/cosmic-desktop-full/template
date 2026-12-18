@@ -2,6 +2,7 @@
 pkgname=cosmic-desktop-full
 version=1.11.0
 revision=1
+archs="x86_64*"
 metapackage="yes"
 depends="bluez cosmic-applets cosmic-applibrary cosmic-bg cosmic-comp cosmic-edit
  cosmic-files cosmic-icons cosmic-idle cosmic-launcher cosmic-monitor
