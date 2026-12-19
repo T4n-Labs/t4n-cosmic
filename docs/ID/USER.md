@@ -17,7 +17,7 @@ Template diadaptasi dari `https://github.com/oSoWoSo/oco`.
 
 ## Kebutuhan (Requirement)
 
-- Void Linux **glibc**, arsitektur `x86_64`.
+- Void Linux **glibc/musl**, arsitektur `x86_64/aarch64`.
 - Paket dasar: `git`, `base-devel` (untuk `xbps-src`).
 - Koneksi internet (fetch source, crate Cargo, dan binary-bootstrap).
 - Ruang disk cukup untuk source dan hasil build (minimal beberapa GB, lebih baik 20 GB ke atas).
