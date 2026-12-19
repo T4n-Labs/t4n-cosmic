@@ -17,7 +17,7 @@ Templates are adapted from `https://github.com/oSoWoSo/oco`.
 
 ## Requirements
 
-- Void Linux **glibc**, `x86_64` architecture.
+- Void Linux **glibc/musl**, arsitektur `x86_64/aarch64`.
 - Base packages: `git`, `base-devel` (for `xbps-src`).
 - Internet access (to fetch sources, Cargo crates, and binary bootstrap).
 - Enough disk space for sources and build artifacts (at least several GB; 20 GB or more is better).
